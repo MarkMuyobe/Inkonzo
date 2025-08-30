@@ -296,7 +296,8 @@ Future<int> queryCollectionCount(
 
   return query.count().get().catchError((err) {
     print('Error querying $collection: $err');
-  }).then((value) => value.count);
+  }).then((value) => value.count ?? 0);
+  //TODO: Take note, the above line must be inspected for errors
 }
 
 Stream<List<T>> queryCollection<T>(Query collection, Serializer<T> serializer,

@@ -64,14 +64,16 @@ class FFChatPreview extends StatelessWidget {
                       ),
                     ),
                   ),
-                  AvatarContainer(
-                    user: ChatUser(avatar: userProfilePic),
-                    avatarMaxSize: 30.0,
-                    constraints: BoxConstraints(
-                      maxHeight: 420.0,
-                      maxWidth: 420.0,
-                    ),
-                  ),
+
+                  //TODO: Uncomment or replace the widget below
+                  // AvatarContainer(
+                  //   user: ChatUser(avatar: userProfilePic),
+                  //   avatarMaxSize: 30.0,
+                  //   constraints: BoxConstraints(
+                  //     maxHeight: 420.0,
+                  //     maxWidth: 420.0,
+                  //   ),
+                  // ),
                 ],
               ),
               title: Padding(
@@ -104,6 +106,9 @@ class FFChatPreview extends StatelessWidget {
       ),
     );
   }
+}
+
+class AvatarContainer {
 }
 
 String formattedDate(DateTime? dateTime) {

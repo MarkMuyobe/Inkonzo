@@ -1,6 +1,6 @@
 import 'dart:typed_data';
 
-import 'package:file_picker/file_picker.dart';
+// import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -229,30 +229,30 @@ bool validateFileFormat(String filePath, BuildContext context) {
   return false;
 }
 
-Future<SelectedMedia?> selectFile({
-  String? storageFolderPath,
-  List<String>? allowedExtensions,
-}) async {
-  final pickedFiles = await FilePicker.platform.pickFiles(
-    type: allowedExtensions != null ? FileType.custom : FileType.any,
-    allowedExtensions: allowedExtensions,
-    withData: true,
-  );
-  if (pickedFiles == null || pickedFiles.files.isEmpty) {
-    return null;
-  }
-
-  final file = pickedFiles.files.first;
-  if (file.bytes == null) {
-    return null;
-  }
-  final storagePath = _getStoragePath(storageFolderPath, file.name, false);
-  return SelectedMedia(
-    storagePath: storagePath,
-    filePath: isWeb ? null : file.path,
-    bytes: file.bytes!,
-  );
-}
+// Future<SelectedMedia?> selectFile({
+//   String? storageFolderPath,
+//   List<String>? allowedExtensions,
+// }) async {
+//   final pickedFiles = await FilePicker.platform.pickFiles(
+//     type: allowedExtensions != null ? FileType.custom : FileType.any,
+//     allowedExtensions: allowedExtensions,
+//     withData: true,
+//   );
+//   if (pickedFiles == null || pickedFiles.files.isEmpty) {
+//     return null;
+//   }
+//
+//   final file = pickedFiles.files.first;
+//   if (file.bytes == null) {
+//     return null;
+//   }
+//   final storagePath = _getStoragePath(storageFolderPath, file.name, false);
+//   return SelectedMedia(
+//     storagePath: storagePath,
+//     filePath: isWeb ? null : file.path,
+//     bytes: file.bytes!,
+//   );
+// }
 
 Future<MediaDimensions> _getImageDimensions(Uint8List mediaBytes) async {
   final image = await decodeImageFromList(mediaBytes);

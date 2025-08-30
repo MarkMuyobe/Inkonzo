@@ -1,3 +1,4 @@
+import 'ChatUser.dart';
 import 'index.dart';
 
 import 'dart:async';
@@ -139,61 +140,81 @@ class _FFChatPageState extends State<FFChatPage> {
   @override
   Widget build(BuildContext context) => Stack(
         children: [
-          FFChatWidget(
-            currentUser: currentUser,
-            scrollController: scrollController,
-            focusNode: focusNode,
-            messages: messages
-                .map(
-                  (message) => ChatMessage(
-                    id: message.reference.id,
-                    user: message.user?.id == currentUser.uid
-                        ? currentUser
-                        : otherUsers[message.user?.id]!,
-                    text: message.text,
-                    image: message.image,
-                    createdAt: message.timestamp,
-                  ),
-                )
-                .toList(),
-            onSend: (message) =>
-                sendMessage(text: message.text, imageUrl: message.image),
-            uploadMediaAction: widget.allowImages
-                ? () async {
-                    final selectedMedia =
-                        await selectMediaWithSourceBottomSheet(
-                      context: context,
-                      allowPhoto: true,
-                    ).then((m) => m != null && m.isNotEmpty ? m.first : null);
-                    if (selectedMedia == null ||
-                        !validateFileFormat(
-                            selectedMedia.storagePath, context)) {
-                      return;
-                    }
-                    showUploadMessage(
-                      context,
-                      'Sending photo',
-                      showLoading: true,
-                    );
-                    final downloadUrl = await uploadData(
-                        selectedMedia.storagePath, selectedMedia.bytes);
-                    ScaffoldMessenger.of(context).hideCurrentSnackBar();
-                    await sendMessage(imageUrl: downloadUrl);
-                  }
-                : null,
-            backgroundColor: widget.backgroundColor,
-            timeDisplaySetting: widget.timeDisplaySetting,
-            currentUserBoxDecoration: widget.currentUserBoxDecoration,
-            otherUsersBoxDecoration: widget.otherUsersBoxDecoration,
-            currentUserTextStyle: widget.currentUserTextStyle,
-            otherUsersTextStyle: widget.otherUsersTextStyle,
-            inputHintTextStyle: widget.inputHintTextStyle,
-            inputTextStyle: widget.inputTextStyle,
-            emptyChatWidget: widget.emptyChatWidget,
-          ),
+          // FFChatWidget(
+          //   currentUser: currentUser,
+          //   scrollController: scrollController,
+          //   focusNode: focusNode,
+          //   messages: messages
+          //       .map(
+          //         (message) => ChatMessage(
+          //           id: message.reference.id,
+          //           user: message.user?.id == currentUser.uid
+          //               ? currentUser
+          //               : otherUsers[message.user?.id]!,
+          //           text: message.text,
+          //           image: message.image,
+          //           createdAt: message.timestamp,
+          //         ),
+          //       )
+          //       .toList(),
+          //   onSend: (message) =>
+          //       sendMessage(text: message.text, imageUrl: message.image),
+          //   uploadMediaAction: widget.allowImages
+          //       ? () async {
+          //           final selectedMedia =
+          //               await selectMediaWithSourceBottomSheet(
+          //             context: context,
+          //             allowPhoto: true,
+          //           ).then((m) => m != null && m.isNotEmpty ? m.first : null);
+          //           if (selectedMedia == null ||
+          //               !validateFileFormat(
+          //                   selectedMedia.storagePath, context)) {
+          //             return;
+          //           }
+          //           showUploadMessage(
+          //             context,
+          //             'Sending photo',
+          //             showLoading: true,
+          //           );
+          //           final downloadUrl = await uploadData(
+          //               selectedMedia.storagePath, selectedMedia.bytes);
+          //           ScaffoldMessenger.of(context).hideCurrentSnackBar();
+          //           await sendMessage(imageUrl: downloadUrl);
+          //         }
+          //       : null,
+          //   backgroundColor: widget.backgroundColor,
+          //   timeDisplaySetting: widget.timeDisplaySetting,
+          //   currentUserBoxDecoration: widget.currentUserBoxDecoration,
+          //   otherUsersBoxDecoration: widget.otherUsersBoxDecoration,
+          //   currentUserTextStyle: widget.currentUserTextStyle,
+          //   otherUsersTextStyle: widget.otherUsersTextStyle,
+          //   inputHintTextStyle: widget.inputHintTextStyle,
+          //   inputTextStyle: widget.inputTextStyle,
+          //   emptyChatWidget: widget.emptyChatWidget,
+          // ),
         ],
       );
 }
+
+
+class ChatMessage {
+  //TODO: This is a pseudo class... must be deleted later
+
+  final String id;
+  final ChatUser user;
+  final String? text;
+  final String? image;
+  final DateTime? createdAt;
+
+  ChatMessage({
+    required this.id,
+    required this.user,
+    this.text,
+    this.image,
+    required this.createdAt,
+  });
+}
+
 
 extension _ChatUserExtensions on UsersRecord {
   ChatUser toChatUser(bool currentUser) => currentUser
